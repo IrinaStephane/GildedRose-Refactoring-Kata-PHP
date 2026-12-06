@@ -42,10 +42,8 @@ abstract class BaseItemUpdater implements ItemUpdater
         }
     }
 
-    protected function decreaseQuality(Item $item): void
+    protected function decreaseQuality(Item $item, int $amount = 1): void
     {
-        if ($item->quality > self::MIN_QUALITY) {
-            $item->quality -= 1;
-        }
+        $item->quality = max(self::MIN_QUALITY, $item->quality - $amount);
     }
 }

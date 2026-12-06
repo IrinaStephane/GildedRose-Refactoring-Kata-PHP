@@ -9,13 +9,18 @@ namespace GildedRose;
  */
 final class DegradingItemUpdater extends BaseItemUpdater
 {
+    public function __construct(
+        private int $rate = 1
+    ) {
+    }
+
     protected function updateQuality(Item $item): void
     {
-        $this->decreaseQuality($item);
+        $this->decreaseQuality($item, $this->rate);
     }
 
     protected function updateExpiredQuality(Item $item): void
     {
-        $this->decreaseQuality($item);
+        $this->decreaseQuality($item, $this->rate);
     }
 }
